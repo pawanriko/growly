@@ -1,6 +1,0 @@
-.git
-.openai
-node_modules
-dist
-qa-mobile.html
-*.tsbuildinfo
