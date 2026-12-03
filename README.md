@@ -1,0 +1,59 @@
+# Growly
+
+Complete editable export of published Growly version 11. React 19, TypeScript and Vite. No platform account, backend, API key or platform SDK is needed.
+
+## Run locally
+
+Use Node.js 22.18+ and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. For production:
+
+```sh
+npm run build
+npx vite preview
+```
+
+Deploy the generated `dist/` folder to any static HTTPS host at the domain root. Configure SPA fallback to index.html if needed. Root-relative asset URLs require root hosting (for GitHub Pages use a custom domain or user/organization root site). The ZIP intentionally excludes dist and node_modules.
+
+## Project map
+
+- `src/App.tsx`: application state, Today, Months, Stats, header and profile composition; habit editing and persistence wiring.
+- `src/Garden.tsx`: garden rendering, plant stages and watering animation.
+- `src/Statistics.tsx`: animated numbers and weekly graph.
+- `src/HabitDialog.tsx`: add/edit/delete habit dialog.
+- `src/shared.tsx`: logo, plant atlas sprite and display helpers.
+- `src/Startup.tsx`: loading, onboarding, avatar/theme/role choices.
+- `src/model.ts`: habits, growth, streaks, month calculations and storage loading.
+- `src/roleTasks.ts`: exact predefined daily tasks and duplicate prevention.
+- `src/CursorGlow.tsx`: cursor effect.
+- `src/style.css`: existing styles and mobile overrides, in their original cascade order.
+- `public/assets`: garden artwork, botanical atlases, logo and four seasonal images.
+- `public/icons`, `public/manifest.webmanifest`: install metadata and icons.
+- `scripts/pwa.mjs`: generates the production service worker as `dist/sw.js`, including all built assets. No generated build files need to be checked in.
+
+## Data and behavior
+
+Growth is completed unique days divided by days in the month, multiplied by 100. Day 0 renders a seed marker. The existing date, plant rendering and all app behavior are preserved. Sound is synthesized with WebAudio; there is no missing sound asset.
+
+Storage keys: `growly` contains habits and the legacy theme. `growly-sound` stores sound preference. Profile uses `growly-profile-name`, `growly-profile-avatar`, `growly-profile-theme`, `growly-profile-role`. Onboarding uses `growly-onboarding-completed`; `growly-role-task-sets` prevents re-adding applied role tasks. No export migration or data reset is performed. Browser data belongs to the origin: deploying at a new domain does not automatically transfer existing localStorage.
+
+Four themes: light/Daylight, dark/Moonlight, dawn/Dawn, mist/Mist. Typography uses the original Google Fonts stylesheet (DM Sans and Fraunces); these remain an external font dependency. All garden, plant, season and icon assets are included locally.
+
+## PWA
+
+Serve over HTTPS (localhost also works). Production registers `/sw.js`. The shell is cached after the first successful visit. Updates wait for existing tabs to close, keeping each open session consistent; activation removes only older Growly shell caches. Habit data remains in localStorage. Development mode does not register the worker.
+
+## Tests
+
+```sh
+npm test
+npm run build
+node --test scripts/pwa.test.mjs
+```
+
+The export separates garden, shared rendering, statistics and habit dialogs without changing JSX or logic. See FILES.txt for the complete package inventory. This is the source for the current published version, not a redesigned app. Browser access failures on the live platform prevent a fresh full visual comparison during this export; prior desktop/phone screenshot checks are described in the conversation. Do not interpret a successful build as a new browser verification.
