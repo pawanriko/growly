@@ -2,6 +2,12 @@
 
 Complete editable export of published Growly version 11. React 19, TypeScript and Vite. No platform account, backend, API key or platform SDK is needed.
 
+## Live demo
+
+**Live app:** https://growly-seven-pi.vercel.app
+
+Growly is deployed on Vercel from this repository's `main` branch.
+
 ## Run locally
 
 Use Node.js 22.18+ and npm.
