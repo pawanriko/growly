@@ -26,6 +26,11 @@ npx vite preview
 
 Deploy the generated `dist/` folder to any static HTTPS host at the domain root. Configure SPA fallback to index.html if needed. Root-relative asset URLs require root hosting (for GitHub Pages use a custom domain or user/organization root site). The ZIP intentionally excludes dist and node_modules.
 
+## Full-stack app (new)
+
+- `backend/` — Django + DRF API (auth, profile, habits, completions, streaks/stats). See `backend/README.md` and `backend/API.md`. Deploy with the `render.yaml` at the repo root (Render Blueprint, free tier).
+- `apps/mobile/` — React Native (Expo SDK 58) Android app with the same garden, growth math, onboarding, role tasks and themes as the web app. Works fully offline (AsyncStorage) and syncs to the Django API when `EXPO_PUBLIC_API_URL` is set. See `apps/mobile/README.md` for the APK build (`npx expo prebuild` + Gradle).
+
 ## Project map
 
 - `src/App.tsx`: application state, Today, Months, Stats, header and profile composition; habit editing and persistence wiring.
