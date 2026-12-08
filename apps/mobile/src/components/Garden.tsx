@@ -31,14 +31,48 @@ const BOX_H = 160;
 const MINI_W = 25;
 const MINI_H = 36;
 
-function plantPosition(i: number, total: number): { xPct: number; yPct: number } {
-  const x =
-    total === 1
-      ? 50
-      : 18 + (i % 6) * (64 / (Math.min(total, 6) - 1 || 1));
-  const row = Math.floor(i / 6);
-  const y = 19 + (i % 2) * 9 + (row % 3) * 5;
-  return { xPct: x, yPct: y };
+/** Grid layout for the garden: plants sit in columns sized to the garden
+ * width, so neighbouring boxes never overlap and every plant stays
+ * visible however many habits there are. Rows step back (higher bottom %)
+ * so the garden reads as depth, not a pile — the row step is 60% of the
+ * plant size, so a plant behind is never more than ~40% covered by the
+ * one in front of it. The plant size is capped so all rows fit inside
+ * the scene without clipping off the top, and the front row's soil sits
+ * above the garden's bottom label bar. */
+function plantLayout(
+  i: number,
+  total: number,
+  gardenW: number,
+  gardenH: number,
+  mini: boolean,
+): { xPct: number; yPct: number; boxW: number; boxH: number } {
+  const columns = total <= 2 ? total : total <= 4 ? 2 : total <= 6 ? 3 : 4;
+  const rows = Math.ceil(total / columns);
+  const col = i % columns;
+  const row = Math.floor(i / columns);
+  const slotW = gardenW / columns;
+  const frontBottomPct = 18;
+  const frontBottomPx = (frontBottomPct / 100) * gardenH;
+  // Cell sized so every row fits vertically: box height plus the row
+  // steps must stay inside the scene (with room for the label bar below
+  // and a small margin above).
+  const heightCap =
+    (gardenH - frontBottomPx - (3 / 100) * gardenH - 8 - 18) /
+    (1 + 0.6 * (rows - 1));
+  const cell = mini
+    ? MINI_W
+    : Math.min(BOX_W * 0.92, slotW * 0.88 * 0.92, heightCap);
+  const boxW = mini ? MINI_W : cell / 0.92;
+  const boxH = mini ? MINI_H : Math.round(cell + 18);
+  const xPct = ((col + 0.5) / columns) * 100;
+  const stepPct = mini ? 16 : (0.6 * cell) / gardenH * 100;
+  // Front row lowest; each row back sits a little higher, with a small
+  // per-column stagger so plants never line up in a straight line.
+  const rowFromFront = rows - 1 - row;
+  const yPct = mini
+    ? 6 + rowFromFront * stepPct
+    : frontBottomPct + rowFromFront * stepPct + (col % 2) * 3;
+  return { xPct, yPct, boxW, boxH };
 }
 
 function Sway({ children, delay }: { children: React.ReactNode; delay: number }) {
@@ -203,8 +237,6 @@ export function Garden({
   const { width } = useWindowDimensions();
   const gardenWidth = mini ? width : width - 32;
   const gardenHeight = mini ? 110 : Math.round((width - 32) * 0.62);
-  const boxW = mini ? MINI_W : BOX_W;
-  const boxH = mini ? MINI_H : BOX_H;
 
   return (
     <View
@@ -246,7 +278,13 @@ export function Garden({
 
         {habits.map((h, i) => {
           const g = growth(h, month);
-          const { xPct, yPct } = plantPosition(i, habits.length);
+          const { xPct, yPct, boxW, boxH } = plantLayout(
+            i,
+            habits.length,
+            gardenWidth,
+            gardenHeight,
+            mini,
+          );
           const op = stageOpacities(g);
           const scale = plantScale(g, h.plantId);
           const cell = mini ? boxW : boxW * 0.92;
@@ -328,19 +366,20 @@ const styles = StyleSheet.create({
   soil: {
     position: "absolute",
     bottom: 0,
-    width: "86%",
-    height: 10,
+    width: "72%",
+    height: 9,
     borderRadius: 5,
-    opacity: 0.85,
+    opacity: 0.9,
   },
   seedMarker: {
-    width: 9,
-    height: 7,
-    borderRadius: 4,
-    backgroundColor: "#5A3A22",
+    // A solid little seed sitting in the soil — not a hollow ring.
+    width: 12,
+    height: 9,
+    borderRadius: 5,
+    backgroundColor: "#8A5A33",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.35)",
-    marginBottom: 4,
+    borderColor: "#3E2716",
+    marginBottom: 3,
   },
   plantGrowth: {
     alignItems: "center",

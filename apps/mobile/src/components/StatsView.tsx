@@ -1,5 +1,6 @@
 // Stats views — ported from the web app's Statistics.tsx + App summary.
-// Weekly bars show the last 7 days (done / eligible habits per day).
+// Weekly bars show the last 7 days (done / all habits per day, so the
+// denominator is the same on every day).
 
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -7,11 +8,11 @@ import {
   bestStreak,
   count,
   daysInMonth,
-  eligible,
   growth,
   monthlyRate,
   shift,
   streak,
+  weekDayCount,
   type Habit,
 } from "../model";
 import type { Palette } from "../themes";
@@ -29,9 +30,8 @@ export function WeeklyBars({
   return (
     <View style={styles.weekly}>
       {days.map((d) => {
-        const due = habits.filter((h) => eligible(h, d));
-        const done = due.filter((h) => h.completions.includes(d)).length;
-        const pct = due.length ? done / due.length : 0;
+        const { done, due } = weekDayCount(habits, d);
+        const pct = due ? done / due : 0;
         return (
           <View key={d} style={styles.dayCol}>
             <View style={[styles.barTrack, { backgroundColor: palette.track }]}>
@@ -49,7 +49,7 @@ export function WeeklyBars({
               {parseDayLabel(d)}
             </Text>
             <Text style={[styles.dayCount, { color: palette.textMuted }]}>
-              {done}/{due.length}
+              {done}/{due}
             </Text>
           </View>
         );
@@ -90,7 +90,7 @@ export function StatsSummary({
     { label: "Current streak", value: `${current}`, unit: current === 1 ? "day" : "days", note: "Keep showing up for yourself." },
     { label: "Best streak", value: `${best}`, unit: best === 1 ? "day" : "days", note: "Your longest run of care." },
     { label: "Today's completion", value: `${currentHabits.length ? Math.round((done / currentHabits.length) * 100) : 0}`, unit: "%", note: `${done} of ${currentHabits.length} watered` },
-    { label: "This month", value: monthly.toFixed(1), unit: "%", note: "Of all possible check-ins." },
+    { label: "This month", value: monthly.toFixed(1), unit: "%", note: "Days watered ÷ days in the month." },
     { label: "Fully grown plants", value: `${fully}`, unit: fully === 1 ? "plant" : "plants", note: "Months completed 100%." },
   ];
   return (

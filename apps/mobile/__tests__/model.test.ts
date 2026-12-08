@@ -14,6 +14,7 @@ import {
   monthlyRate,
   stageOpacities,
   plantScale,
+  weekDayCount,
 } from "../src/model.ts";
 import { addRoleTasks, roleTasks } from "../src/roleTasks.ts";
 
@@ -57,6 +58,40 @@ test("monthly totals use all possible daily completions", () => {
   assert.equal(monthlyRate(seed().habits, "2026-12"), (1 / 31) * 100);
   assert.equal(monthlyRate([], "2026-12"), 0);
   assert.equal(shift("2026-12-31", 1), "2027-01-01");
+});
+
+test("monthly rate counts distinct watered days, not check-ins", () => {
+  // Three habits watered on the same single day = 1 day out of 31,
+  // the same number the month card shows — never two different values.
+  const a = seed().habits[0];
+  a.completions = ["2026-12-01"];
+  const b = seed().habits[1];
+  b.completions = ["2026-12-01"];
+  const c = seed().habits[2];
+  c.completions = ["2026-12-01"];
+  assert.equal(monthlyRate([a, b, c], "2026-12"), (1 / 31) * 100);
+  // Watered on two different days = 2 days out of 31, however many
+  // habits were watered on each of them.
+  a.completions = ["2026-12-01", "2026-12-02"];
+  assert.equal(monthlyRate([a, b, c], "2026-12"), (2 / 31) * 100);
+  assert.equal(monthlyRate([a], "2026-12"), (2 / 31) * 100);
+});
+
+test("weekly chart denominator is the total habit count every day", () => {
+  const old = seed().habits; // created 2026-12-01
+  const fresh = {
+    id: "new",
+    name: "New habit",
+    plantId: "rose" as const,
+    createdAt: "2026-12-09T12:00:00",
+    completions: ["2026-12-09"],
+  };
+  const habits = [...old, fresh];
+  // Before the new habit existed, the denominator is still all 4 habits —
+  // never 0/3 on past days and 0/4 today.
+  assert.deepEqual(weekDayCount(habits, "2026-12-03"), { done: 0, due: 4 });
+  assert.deepEqual(weekDayCount(habits, "2026-12-09"), { done: 1, due: 4 });
+  assert.deepEqual(weekDayCount([], "2026-12-09"), { done: 0, due: 0 });
 });
 
 test("growth stages blend sprout -> young -> full without jumps", () => {

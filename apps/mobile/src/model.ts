@@ -162,12 +162,31 @@ export function eligible(h: Habit, day: string): boolean {
   return h.createdAt.slice(0, 10) <= day;
 }
 
+/** Garden-wide monthly growth — the ONE definition used everywhere a month
+ * percentage is shown (Stats "This month", the month cards, the month
+ * view, the Stats header): distinct days in the month on which at least
+ * one habit was watered, divided by the days in the month. A month with
+ * check-ins on a single day is 1 / daysInMonth (3.2% for a 31-day month),
+ * no matter how many habits were watered that day. */
 export function monthlyRate(habits: Habit[], month: string): number {
-  return habits.length
-    ? (habits.reduce((n, h) => n + count(h, month), 0) /
-        (habits.length * daysInMonth(month))) *
-        100
-    : 0;
+  const days = new Set(
+    habits.flatMap((h) => h.completions.filter((d) => d.startsWith(month))),
+  );
+  return (days.size / daysInMonth(month)) * 100;
+}
+
+/** Weekly chart counts for one day: the denominator is the total number of
+ * habits, the same on every day of the week, so bars never read 0/3 on one
+ * day and 0/8 on another. A habit can only be "done" on a day it was
+ * actually watered, so the numerator stays honest. */
+export function weekDayCount(
+  habits: Habit[],
+  day: string,
+): { done: number; due: number } {
+  return {
+    done: habits.filter((h) => h.completions.includes(day)).length,
+    due: habits.length,
+  };
 }
 
 /** Growth-stage opacities for the three layered sprites (web Garden parity). */

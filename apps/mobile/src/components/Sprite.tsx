@@ -6,8 +6,8 @@
 // web app gets from CSS background-position.
 
 import React from "react";
-import { Image, View, type ImageStyle, type ViewStyle } from "react-native";
-import { plants, type PlantId } from "../model";
+import { Image, StyleSheet, View, type ImageStyle, type ViewStyle } from "react-native";
+import { plants, stageOpacities, type PlantId } from "../model";
 
 const plantsImg = require("../../assets/plants.png");
 const plantsYoungImg = require("../../assets/plants-young.png");
@@ -57,3 +57,49 @@ export function Sprite({
     </View>
   );
 }
+
+/** A habit's thumbnail at its real growth stage — the same stage blending
+ * the garden uses (sprout -> young -> full). At 0% the garden shows only
+ * a seed, so the thumbnail shows a seed too, never a mature plant. */
+export function StageSprite({
+  id,
+  growthPercent,
+  size,
+}: {
+  id: PlantId;
+  growthPercent: number;
+  size: number;
+}) {
+  if (growthPercent <= 0) {
+    return (
+      <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
+        <View style={styles.seed} />
+      </View>
+    );
+  }
+  const op = stageOpacities(growthPercent);
+  return (
+    <View style={{ width: size, height: size }}>
+      <View style={[StyleSheet.absoluteFill, { opacity: op.sprout }]}>
+        <Sprite id="sprout" young size={size} />
+      </View>
+      <View style={[StyleSheet.absoluteFill, { opacity: op.young }]}>
+        <Sprite id={id} young size={size} />
+      </View>
+      <View style={[StyleSheet.absoluteFill, { opacity: op.full }]}>
+        <Sprite id={id} size={size} />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  seed: {
+    width: 14,
+    height: 11,
+    borderRadius: 6,
+    backgroundColor: "#8A5A33",
+    borderWidth: 1,
+    borderColor: "#3E2716",
+  },
+});

@@ -12,6 +12,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { StatusBar as ExpoStatusBar } from "expo-status-bar";
@@ -54,7 +55,7 @@ import {
 } from "./api";
 import { playWaterChime } from "./sound";
 import { Garden } from "./components/Garden";
-import { Sprite } from "./components/Sprite";
+import { StageSprite } from "./components/Sprite";
 import { HabitDialog } from "./components/HabitDialog";
 import { LoadingScreen, Onboarding } from "./components/Startup";
 import { StatsSummary, WeeklyBars } from "./components/StatsView";
@@ -386,6 +387,17 @@ export default function App() {
     month: "short",
     year: "numeric",
   });
+  // The pill header holds a lot (logo, 3 tabs, date, sound, theme, avatar).
+  // On narrow phones the full row overflows and the theme toggle is clipped
+  // off the right edge, so the header sheds weight by width: short date,
+  // then no date, then logo only — the icons are always fully visible.
+  const { width: screenWidth } = useWindowDimensions();
+  const showWordmark = screenWidth >= 340;
+  const showDate = screenWidth >= 380;
+  const shortDate = parseDay(today).toLocaleDateString("en", {
+    day: "numeric",
+    month: "short",
+  });
 
   return (
     <View style={[styles.shell, { backgroundColor: palette.bg }]}>
@@ -396,7 +408,9 @@ export default function App() {
       <View style={[styles.header, { backgroundColor: palette.headerBg, borderColor: palette.border, shadowColor: palette.shadow }]}>
         <TouchableOpacity onPress={() => navigate("today")} accessibilityLabel="Growly home" style={styles.brand}>
           <Image source={logoImg} style={styles.logo} />
-          <Text style={[styles.brandText, { color: palette.text }]}>Growly</Text>
+          {showWordmark && (
+            <Text style={[styles.brandText, { color: palette.text }]}>Growly</Text>
+          )}
         </TouchableOpacity>
         <View style={styles.nav}>
           {(
@@ -427,7 +441,11 @@ export default function App() {
           ))}
         </View>
         <View style={styles.headerActions}>
-          <Text style={[styles.headerDate, { color: palette.textMuted }]}>{dateLabel}</Text>
+          {showDate && (
+            <Text style={[styles.headerDate, { color: palette.textMuted }]}>
+              {screenWidth >= 430 ? dateLabel : shortDate}
+            </Text>
+          )}
           <TouchableOpacity
             onPress={() => setProfile((p) => ({ ...p, sound: !p.sound }))}
             accessibilityLabel={profile.sound ? "Mute watering sound" : "Enable watering sound"}
@@ -533,7 +551,7 @@ export default function App() {
                       {checked && <Text style={styles.checkMark}>✓</Text>}
                     </TouchableOpacity>
                     <View style={[styles.habitThumb, { backgroundColor: palette.surfaceMuted }]}>
-                      <Sprite id={h.plantId} size={44} />
+                      <StageSprite id={h.plantId} growthPercent={g} size={44} />
                       {watering === h.id && <Text style={styles.rowDroplet}>💧</Text>}
                     </View>
                     <TouchableOpacity
@@ -706,7 +724,11 @@ export default function App() {
               .map((h) => (
                 <View key={h.id} style={[styles.habitRow, { backgroundColor: palette.card, borderColor: palette.border }]}>
                   <View style={[styles.habitThumb, { backgroundColor: palette.surfaceMuted }]}>
-                    <Sprite id={h.plantId} size={44} />
+                    <StageSprite
+                      id={h.plantId}
+                      growthPercent={growth(h, selectedMonth)}
+                      size={44}
+                    />
                   </View>
                   <View style={styles.habitText}>
                     <Text style={[styles.habitName, { color: palette.text }]}>{h.name}</Text>
@@ -989,39 +1011,44 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  shell: { flex: 1, paddingTop: 52 },
+  // Header is absolute (top 44, ~48 tall, so its bottom edge is ~92).
+  // The scroll view starts below it, so scrolled content can never slide
+  // under the floating pill. Bottom padding clears the floating + button
+  // (top edge ~86 from the bottom) so the last card's "..." menu is never
+  // covered by it.
+  shell: { flex: 1, paddingTop: 104 },
   header: {
     position: "absolute",
     top: 44,
-    left: 12,
-    right: 12,
+    left: 10,
+    right: 10,
     zIndex: 20,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     borderRadius: 999,
     borderWidth: 1,
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     paddingVertical: 8,
     shadowOpacity: 0.25,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },
     elevation: 8,
   },
-  brand: { flexDirection: "row", alignItems: "center", gap: 6 },
-  logo: { width: 30, height: 30, borderRadius: 15 },
-  brandText: { fontSize: 18, fontWeight: "800" },
+  brand: { flexDirection: "row", alignItems: "center", gap: 5 },
+  logo: { width: 28, height: 28, borderRadius: 14 },
+  brandText: { fontSize: 17, fontWeight: "800" },
   nav: { flexDirection: "row", gap: 2 },
-  navButton: { borderRadius: 999, paddingHorizontal: 9, paddingVertical: 6 },
-  navLabel: { fontSize: 13, fontWeight: "700" },
+  navButton: { borderRadius: 999, paddingHorizontal: 6, paddingVertical: 6 },
+  navLabel: { fontSize: 12, fontWeight: "700" },
   headerActions: { flexDirection: "row", alignItems: "center", gap: 2 },
   headerDate: { fontSize: 11, fontWeight: "600", marginRight: 2 },
-  iconButton: { padding: 5 },
-  iconText: { fontSize: 16 },
-  avatarButton: { borderRadius: 999, width: 32, height: 32, alignItems: "center", justifyContent: "center" },
-  avatarText: { fontSize: 18 },
+  iconButton: { padding: 4 },
+  iconText: { fontSize: 15 },
+  avatarButton: { borderRadius: 999, width: 28, height: 28, alignItems: "center", justifyContent: "center" },
+  avatarText: { fontSize: 16 },
   main: { flex: 1 },
-  mainContent: { paddingHorizontal: 16, paddingTop: 76, paddingBottom: 110 },
+  mainContent: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 140 },
   heading: { marginBottom: 16 },
   eyebrow: { fontSize: 11, fontWeight: "800", letterSpacing: 1.2, marginBottom: 6 },
   h1: { fontSize: 30, fontWeight: "800", lineHeight: 34 },
