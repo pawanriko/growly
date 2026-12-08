@@ -26,6 +26,12 @@ export type Palette = {
   goldenSoft: string;
   border: string;
   headerBg: string;
+  // iOS 26 Liquid Glass tokens (pure styles, no blur dependency):
+  // translucent fill, light rim, bright top edge, glossy sheen overlay.
+  glassBg: string;
+  glassBorder: string;
+  glassTop: string;
+  glassSheen: string;
   nightWash: string;
   track: string;
   danger: string;
@@ -47,6 +53,10 @@ export const palettes: Record<ThemeChoice, Palette> = {
     goldenSoft: "#F5D99A",
     border: "#E2D9BE",
     headerBg: "rgba(255, 253, 246, 0.82)",
+    glassBg: "rgba(255, 255, 255, 0.45)",
+    glassBorder: "rgba(255, 255, 255, 0.60)",
+    glassTop: "rgba(255, 255, 255, 0.90)",
+    glassSheen: "rgba(255, 255, 255, 0.30)",
     nightWash: "rgba(0,0,0,0)",
     track: "#E7DFC8",
     danger: "#B4452F",
@@ -66,6 +76,10 @@ export const palettes: Record<ThemeChoice, Palette> = {
     goldenSoft: "#6B5A2E",
     border: "#24405F",
     headerBg: "rgba(18, 38, 63, 0.82)",
+    glassBg: "rgba(255, 255, 255, 0.10)",
+    glassBorder: "rgba(255, 255, 255, 0.22)",
+    glassTop: "rgba(255, 255, 255, 0.45)",
+    glassSheen: "rgba(255, 255, 255, 0.14)",
     nightWash: "rgba(13, 27, 46, 0.38)",
     track: "#1E3A56",
     danger: "#E07856",
@@ -85,6 +99,10 @@ export const palettes: Record<ThemeChoice, Palette> = {
     goldenSoft: "#F7D9AE",
     border: "#EBD8C3",
     headerBg: "rgba(255, 249, 241, 0.85)",
+    glassBg: "rgba(255, 255, 255, 0.45)",
+    glassBorder: "rgba(255, 255, 255, 0.60)",
+    glassTop: "rgba(255, 255, 255, 0.90)",
+    glassSheen: "rgba(255, 255, 255, 0.30)",
     nightWash: "rgba(0,0,0,0)",
     track: "#F0DFCB",
     danger: "#B4452F",
@@ -104,6 +122,10 @@ export const palettes: Record<ThemeChoice, Palette> = {
     goldenSoft: "#EED9A0",
     border: "#D3DED8",
     headerBg: "rgba(247, 250, 248, 0.85)",
+    glassBg: "rgba(255, 255, 255, 0.50)",
+    glassBorder: "rgba(255, 255, 255, 0.65)",
+    glassTop: "rgba(255, 255, 255, 0.90)",
+    glassSheen: "rgba(255, 255, 255, 0.32)",
     nightWash: "rgba(0,0,0,0)",
     track: "#DDE7DF",
     danger: "#B4452F",

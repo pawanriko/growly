@@ -54,6 +54,7 @@ import {
   register,
 } from "./api";
 import { playWaterChime } from "./sound";
+import { maybeAskNotificationPermission } from "./notifications";
 import { Garden } from "./components/Garden";
 import { StageSprite } from "./components/Sprite";
 import { HabitDialog } from "./components/HabitDialog";
@@ -149,6 +150,16 @@ export default function App() {
     const id = setTimeout(() => setToast(""), 4000);
     return () => clearTimeout(id);
   }, [toast]);
+
+  // ---- notification permission: ask once, on first arrival at home -------
+  // Fires right after onboarding finishes (or straight after loading for a
+  // returning user). maybeAskNotificationPermission is a no-op on later
+  // launches: the asked flag is stored and it never prompts again. Android
+  // below 13 and non-Android platforms skip it entirely.
+  useEffect(() => {
+    if (startup !== "home") return;
+    void maybeAskNotificationPermission();
+  }, [startup]);
 
   // ---- reminder check (every 15s, like the web app) --------------------------
   useEffect(() => {
@@ -387,7 +398,7 @@ export default function App() {
     month: "short",
     year: "numeric",
   });
-  // The pill header holds a lot (logo, 3 tabs, date, sound, theme, avatar).
+  // The pill header holds a lot (logo, 3 tabs, date, theme, avatar).
   // On narrow phones the full row overflows and the theme toggle is clipped
   // off the right edge, so the header sheds weight by width: short date,
   // then no date, then logo only — the icons are always fully visible.
@@ -404,8 +415,12 @@ export default function App() {
       <ExpoStatusBar style={isNightTheme(profile.theme) ? "light" : "dark"} />
 
       {/* Floating glossy pill header — logo, Today, Months, Stats, date,
-          theme toggle, sound toggle, profile. No sidebar. */}
-      <View style={[styles.header, { backgroundColor: palette.headerBg, borderColor: palette.border, shadowColor: palette.shadow }]}>
+          theme toggle, profile. No sidebar, no bell: notifications are
+          offered once at startup instead, and the watering-sound switch
+          lives in Profile. Liquid Glass try: translucent fills, light rim,
+          bright top edge, glossy sheen on the pill and its buttons. */}
+      <View style={[styles.header, { backgroundColor: palette.headerBg, borderColor: palette.border, borderTopColor: palette.glassTop, shadowColor: palette.shadow }]}>
+        <View pointerEvents="none" style={[styles.headerSheen, { backgroundColor: palette.glassSheen }]} />
         <TouchableOpacity onPress={() => navigate("today")} accessibilityLabel="Growly home" style={styles.brand}>
           <Image source={logoImg} style={styles.logo} />
           {showWordmark && (
@@ -426,6 +441,8 @@ export default function App() {
               accessibilityState={{ selected: page === item.id }}
               style={[
                 styles.navButton,
+                styles.glassButton,
+                { backgroundColor: palette.glassBg, borderColor: palette.glassBorder, borderTopColor: palette.glassTop },
                 page === item.id && { backgroundColor: palette.goldenSoft },
               ]}
             >
@@ -447,23 +464,16 @@ export default function App() {
             </Text>
           )}
           <TouchableOpacity
-            onPress={() => setProfile((p) => ({ ...p, sound: !p.sound }))}
-            accessibilityLabel={profile.sound ? "Mute watering sound" : "Enable watering sound"}
-            style={styles.iconButton}
-          >
-            <Text style={styles.iconText}>{profile.sound ? "🔔" : "🔕"}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
             onPress={() => chooseTheme(nextTheme(profile.theme))}
             accessibilityLabel={`Current theme ${themes.find((t) => t.id === profile.theme)?.label}. Switch theme.`}
-            style={styles.iconButton}
+            style={[styles.iconButton, styles.glassButton, styles.glassCircle, { backgroundColor: palette.glassBg, borderColor: palette.glassBorder, borderTopColor: palette.glassTop }]}
           >
             <Text style={styles.iconText}>{isNightTheme(profile.theme) ? "🌙" : "☀️"}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={openProfile}
             accessibilityLabel={`Open profile for ${profile.name}`}
-            style={[styles.avatarButton, { backgroundColor: palette.goldenSoft }]}
+            style={[styles.avatarButton, styles.glassButton, { backgroundColor: palette.glassBg, borderColor: palette.glassBorder, borderTopColor: palette.glassTop }]}
           >
             <Text style={styles.avatarText}>{avatarIcon}</Text>
           </TouchableOpacity>
@@ -794,7 +804,8 @@ export default function App() {
         )}
       </ScrollView>
 
-      {/* Floating + Add button (shows its label on long-press, like the web) */}
+      {/* Floating + Add button (shows its label on long-press, like the web).
+          Liquid Glass try: light rim, bright top edge, glossy sheen. */}
       <TouchableOpacity
         onPress={() => {
           setEditing(null);
@@ -802,8 +813,9 @@ export default function App() {
         }}
         onLongPress={() => setToast("Add a habit")}
         accessibilityLabel="Add a habit"
-        style={[styles.fab, { backgroundColor: palette.green }]}
+        style={[styles.fab, { backgroundColor: palette.green, borderColor: palette.glassBorder, borderTopColor: palette.glassTop }]}
       >
+        <View pointerEvents="none" style={[styles.fabSheen, { backgroundColor: palette.glassSheen }]} />
         <Text style={styles.fabText}>+</Text>
       </TouchableOpacity>
 
@@ -906,6 +918,21 @@ export default function App() {
                   </TouchableOpacity>
                 ))}
               </View>
+              <Text style={[styles.label, { color: palette.text }]}>Watering sound</Text>
+              <TouchableOpacity
+                onPress={() => setDraft((d) => ({ ...d, sound: !d.sound }))}
+                accessibilityState={{ selected: draft.sound }}
+                accessibilityLabel={draft.sound ? "Watering sound on. Tap to mute." : "Watering sound off. Tap to enable."}
+                style={[
+                  styles.themeRow,
+                  { borderColor: palette.border, backgroundColor: palette.surface },
+                ]}
+              >
+                <Text style={[styles.themeLabel, { color: palette.text }]}>
+                  {draft.sound ? "🔔 Sound on" : "🔕 Muted"}
+                </Text>
+                {draft.sound && <Text style={{ color: palette.green }}>✓</Text>}
+              </TouchableOpacity>
               <Text style={[styles.label, { color: palette.text }]}>What do you do?</Text>
               <View style={styles.themeList}>
                 {roles.map((r) => (
@@ -1035,6 +1062,20 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     elevation: 8,
   },
+  // Liquid Glass (pure styles — no blur dependency): a glossy sheen strip
+  // across the top of the pill, translucent fills, light rims, bright top
+  // edges on the header buttons and the + button.
+  headerSheen: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: "45%",
+    borderTopLeftRadius: 999,
+    borderTopRightRadius: 999,
+  },
+  glassButton: { borderWidth: 1 },
+  glassCircle: { borderRadius: 999 },
   brand: { flexDirection: "row", alignItems: "center", gap: 5 },
   logo: { width: 28, height: 28, borderRadius: 14 },
   brandText: { fontSize: 17, fontWeight: "800" },
@@ -1173,6 +1214,8 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
+    borderWidth: 1,
+    overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
     shadowColor: "#000",
@@ -1180,6 +1223,15 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },
     elevation: 8,
+  },
+  fabSheen: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 28,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
   },
   fabText: { color: "#FFFFFF", fontSize: 34, fontWeight: "300", marginTop: -4 },
   toast: {
