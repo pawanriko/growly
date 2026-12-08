@@ -8,6 +8,15 @@ Complete editable export of published Growly version 11. React 19, TypeScript an
 
 Growly is deployed on Vercel from this repository's `main` branch.
 
+## Android APK
+
+**Download page (with QR):** https://pawanriko.github.io/growly/
+**Direct APK:** https://github.com/pawanriko/growly/releases/download/v1.0.0/Growly-1.0.0.apk
+
+Release build from `apps/mobile/` — Expo SDK 58 / React Native 0.88, arm64-v8a + armeabi-v7a, minSdk 24 (Android 7.0+), signed with the debug keystore for sideloading. The download page lives in `docs/` and is published with GitHub Pages.
+
+Build note: `npx expo prebuild` writes `compileSdk 36`, but the Expo SDK 58 modules require **`compileSdk 37`** — set it in `android/build.gradle` (and use build-tools 37.0.0) before running `./gradlew assembleRelease`.
+
 ## Run locally
 
 Use Node.js 22.18+ and npm.

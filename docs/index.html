@@ -1,0 +1,95 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growly â€” Habit Garden for Android</title>
+<meta name="description" content="Growly: grow a virtual garden by completing your daily habits. Free Android APK.">
+<meta property="og:title" content="Growly â€” Habit Garden for Android">
+<meta property="og:description" content="Complete habits, water plants, watch your garden grow.">
+<style>
+  :root{
+    --bg:#F6F1E3; --ink:#12351f; --green:#2E7D4F; --deep:#1f5c3a;
+    --gold:#C9A227; --muted:#4A5D50; --card:#fffdf7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    display:flex; min-height:100vh; align-items:center; justify-content:center;
+    padding:32px 20px;
+  }
+  .wrap{width:100%; max-width:980px}
+  .card{
+    background:var(--card); border:1px solid #E3DAC4; border-radius:28px;
+    box-shadow:0 18px 50px rgba(18,53,31,.10); overflow:hidden;
+  }
+  .top{background:var(--green); color:#fff; padding:40px 40px 34px; position:relative}
+  .top:after{content:""; position:absolute; left:0; right:0; bottom:0; height:6px; background:var(--gold)}
+  .logo{font-size:44px; font-weight:800; letter-spacing:-1px; margin:0; line-height:1}
+  .tag{margin:12px 0 0; font-size:16px; color:#DCEFDF; max-width:520px; line-height:1.5}
+  .body{display:flex; gap:36px; padding:36px 40px 42px; align-items:center; flex-wrap:wrap}
+  .left{flex:1 1 380px; min-width:300px}
+  .right{flex:0 0 auto}
+  h2{font-size:20px; margin:0 0 14px}
+  ul{margin:0 0 26px; padding-left:20px; color:var(--muted); line-height:1.85; font-size:15px}
+  .btn{
+    display:inline-block; background:var(--green); color:#fff; text-decoration:none;
+    padding:17px 30px; border-radius:16px; font-weight:700; font-size:17px;
+    box-shadow:0 8px 20px rgba(46,125,79,.28); transition:transform .15s, background .15s;
+  }
+  .btn:hover{background:var(--deep); transform:translateY(-2px)}
+  .btn small{display:block; font-weight:400; font-size:12px; opacity:.85; margin-top:3px}
+  .meta{margin-top:16px; font-size:13px; color:#6b7a6f; line-height:1.7}
+  .qr{background:#fff; border:1px solid #E3DAC4; border-radius:20px; padding:14px}
+  .qr img{display:block; width:220px; height:220px; image-rendering:pixelated}
+  .qr p{text-align:center; margin:8px 0 0; font-size:12px; color:var(--muted)}
+  .steps{margin-top:26px; font-size:13px; color:var(--muted); line-height:1.75}
+  .steps b{color:var(--ink)}
+  @media (max-width:640px){
+    .top{padding:30px 24px 26px}
+    .body{padding:26px 24px 30px; gap:26px}
+    .logo{font-size:36px}
+    .qr img{width:180px;height:180px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card">
+    <div class="top">
+      <p class="logo">ðŸŒ± Growly</p>
+      <p class="tag">Turn your daily habits into a living garden. Tick a habit, water a plant, grow a streak.</p>
+    </div>
+    <div class="body">
+      <div class="left">
+        <h2>Android app Â· v1.0.0</h2>
+        <ul>
+          <li>11 plant types, 12 monthly gardens, 4 seasons</li>
+          <li>Streaks, stats and a 7-day history</li>
+          <li>4 themes, sound + haptics, fully offline</li>
+          <li>Android 7.0 or newer Â· 38 MB</li>
+        </ul>
+        <a class="btn" href="https://github.com/pawanriko/growly/releases/download/v1.0.0/Growly-1.0.0.apk" download>Download APK <small>direct download Â· free</small></a>
+        <p class="meta">
+          After downloading, tap the file and allow <b>â€œInstall unknown appsâ€</b> when Android asks.
+        </p>
+      </div>
+      <div class="right">
+        <div class="qr">
+          <img src="qr.png" alt="QR code for this download page">
+          <p>Scan with phone camera</p>
+        </div>
+      </div>
+    </div>
+    <div class="body" style="padding-top:0">
+      <div class="steps">
+        <b>What is Growly?</b> A habit tracker where every completed habit waters a plant.
+        Keep streaks to unlock new plants and watch each monthâ€™s garden fill up.
+        Your data stays on your device unless you connect the optional sync backend.
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
