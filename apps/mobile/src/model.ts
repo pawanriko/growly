@@ -102,7 +102,7 @@ export function seed(): Data {
         name: "Morning walk",
         plantId: "sunflower",
         createdAt: "2026-12-01T08:00:00",
-        completions: ["2026-12-01"],
+        completions: [],
         reminder: "07:00",
       },
       {
@@ -110,7 +110,7 @@ export function seed(): Data {
         name: "Read 10 pages",
         plantId: "tulsi",
         createdAt: "2026-12-01T08:00:00",
-        completions: ["2026-12-01"],
+        completions: [],
         reminder: "20:00",
       },
       {
@@ -118,7 +118,7 @@ export function seed(): Data {
         name: "No sugar",
         plantId: "rose",
         createdAt: "2026-12-01T08:00:00",
-        completions: ["2026-12-01"],
+        completions: [],
       },
     ],
   };
@@ -142,16 +142,27 @@ export function parseData(raw: unknown): Data {
             plants.some((p) => p.id === h.plantId) &&
             Array.isArray(h.completions),
         )
-        .map((h) => ({
-          ...h,
-          completions: [
+        .map((h) => {
+          const completions = [
             ...new Set(
               h.completions.filter(
                 (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && dateKey(parseDay(d)) === d,
               ),
             ),
-          ],
-        })),
+          ];
+          // v1.0-v1.1.1 accidentally shipped the three demo habits with one
+          // fake completion, so a new garden started at 3.2% instead of Day 0.
+          const legacyDemoIds = new Set(["walk", "read", "sugar"]);
+          const isUntouchedLegacyDemo =
+            legacyDemoIds.has(h.id) &&
+            h.createdAt === "2026-12-01T08:00:00" &&
+            completions.length === 1 &&
+            completions[0] === "2026-12-01";
+          return {
+            ...h,
+            completions: isUntouchedLegacyDemo ? [] : completions,
+          };
+        }),
     };
   } catch {
     return seed();

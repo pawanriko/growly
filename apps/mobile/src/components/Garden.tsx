@@ -226,6 +226,7 @@ export function Garden({
   mini = false,
   palette,
   monthLabel,
+  width: requestedWidth,
 }: {
   habits: Habit[];
   month: string;
@@ -233,10 +234,11 @@ export function Garden({
   mini?: boolean;
   palette: Palette;
   monthLabel: string;
+  width?: number;
 }) {
-  const { width } = useWindowDimensions();
-  const gardenWidth = mini ? width : width - 32;
-  const gardenHeight = mini ? 110 : Math.round((width - 32) * 0.62);
+  const { width: windowWidth } = useWindowDimensions();
+  const gardenWidth = requestedWidth ?? (mini ? windowWidth : windowWidth - 32);
+  const gardenHeight = mini ? 110 : Math.round(gardenWidth * 0.62);
 
   return (
     <View
@@ -366,8 +368,8 @@ const styles = StyleSheet.create({
   soil: {
     position: "absolute",
     bottom: 0,
-    width: "72%",
-    height: 9,
+    width: "48%",
+    height: 7,
     borderRadius: 5,
     opacity: 0.9,
   },

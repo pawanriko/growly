@@ -11,7 +11,7 @@ Growly is deployed on Vercel from this repository's `main` branch.
 ## Android APK
 
 **Download page (with QR):** https://pawanriko.github.io/growly/
-**Direct APK:** https://github.com/pawanriko/growly/releases/download/v1.1.1/Growly-1.1.1.apk
+**Direct APK:** https://github.com/pawanriko/growly/releases/download/v1.1.2/Growly-1.1.2.apk
 
 Release build from `apps/mobile/` — Expo SDK 58 / React Native 0.88, arm64-v8a + armeabi-v7a, minSdk 24 (Android 7.0+), signed with the debug keystore for sideloading. The download page lives in `docs/` and is published with GitHub Pages.
 

@@ -7,7 +7,9 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Image,
   Modal,
+  Platform,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -72,7 +74,7 @@ export default function App() {
   const [today, setToday] = useState(appToday);
   const [page, setPage] = useState<Page>("today");
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
-  const [year, setYear] = useState(2026);
+  const [year, setYear] = useState(() => Number(appToday().slice(0, 4)));
   const [modal, setModal] = useState(false);
   const [editing, setEditing] = useState<Habit | null>(null);
   const [watering, setWatering] = useState<string | undefined>(undefined);
@@ -95,9 +97,22 @@ export default function App() {
   // Hooks must run in the same order on loading, onboarding and home renders.
   // Keep dimensions above all conditional startup returns.
   const { width: screenWidth } = useWindowDimensions();
+  const topInset = Platform.OS === "android" ? StatusBar.currentHeight ?? 24 : 44;
+  const monthColumns = 2;
+  const monthCardWidth =
+    (screenWidth - 32 - (monthColumns - 1) * 10) / monthColumns;
 
   const palette = palettes[profile.theme];
   const month = today.slice(0, 7);
+  const currentMonthIndex = Number(month.slice(5, 7)) - 1;
+  const visibleMonths = Array.from({ length: 12 }, (_, offset) => {
+    const date = new Date(year, currentMonthIndex + offset, 1);
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+  });
+  const monthWindowLabel = `${monthName(visibleMonths[0])} ${visibleMonths[0].slice(
+    0,
+    4,
+  )} – ${monthName(visibleMonths[11])} ${visibleMonths[11].slice(0, 4)}`;
   const habits = data.habits;
   const currentHabits = habits.filter((h) => h.createdAt.slice(0, 7) <= month);
   const allDates = habits.flatMap((h) => h.completions);
@@ -394,15 +409,20 @@ export default function App() {
   // On narrow phones the full row overflows and the theme toggle is clipped
   // off the right edge, so the header sheds weight by width: short date,
   // then no date, then logo only — the icons are always fully visible.
-  const showWordmark = screenWidth >= 340;
-  const showDate = screenWidth >= 380;
+  const showWordmark = screenWidth >= 390;
+  const showDate = screenWidth >= 500;
   const shortDate = parseDay(today).toLocaleDateString("en", {
     day: "numeric",
     month: "short",
   });
 
   return (
-    <View style={[styles.shell, { backgroundColor: palette.bg }]}>
+    <View
+      style={[
+        styles.shell,
+        { backgroundColor: palette.bg, paddingTop: topInset + 8 },
+      ]}
+    >
       <ExpoStatusBar style={isNightTheme(profile.theme) ? "light" : "dark"} />
 
       {/* Floating glossy pill header — logo, Today, Months, Stats, date,
@@ -493,7 +513,14 @@ export default function App() {
             </View>
 
             <View style={[styles.gardenCard, { backgroundColor: palette.card, borderColor: palette.border }]}>
-              <Garden habits={currentHabits} month={month} watering={watering} palette={palette} monthLabel={monthName(month)} />
+              <Garden
+                habits={currentHabits}
+                month={month}
+                watering={watering}
+                palette={palette}
+                monthLabel={monthName(month)}
+                width={screenWidth - 54}
+              />
               <View style={styles.gardenHeading}>
                 <Text style={[styles.eyebrow, { color: palette.bluishGreen }]}>YOUR LIVING GARDEN</Text>
                 <Text style={[styles.h2, { color: palette.text }]}>{monthName(month)} in bloom</Text>
@@ -566,7 +593,10 @@ export default function App() {
                       <Text style={[styles.habitName, { color: palette.text }]} numberOfLines={1}>
                         {h.name}
                       </Text>
-                      <Text style={[styles.habitMeta, { color: palette.textMuted }]}>
+                      <Text
+                        style={[styles.habitMeta, { color: palette.textMuted }]}
+                        numberOfLines={1}
+                      >
                         {p.name} · {streak(h.completions, today)} day streak
                         {h.reminder ? ` · ⏰ ${h.reminder}` : ""}
                       </Text>
@@ -634,15 +664,17 @@ export default function App() {
                 <TouchableOpacity onPress={() => setYear((y) => y - 1)} style={[styles.yearButton, { borderColor: palette.border }]}>
                   <Text style={{ color: palette.text, fontSize: 18 }}>‹</Text>
                 </TouchableOpacity>
-                <Text style={[styles.yearLabel, { color: palette.text }]}>{year}</Text>
+                <Text style={[styles.yearLabel, { color: palette.text }]}>
+                  {monthWindowLabel}
+                </Text>
                 <TouchableOpacity onPress={() => setYear((y) => y + 1)} style={[styles.yearButton, { borderColor: palette.border }]}>
                   <Text style={{ color: palette.text, fontSize: 18 }}>›</Text>
                 </TouchableOpacity>
               </View>
             </View>
             <View style={styles.monthGrid}>
-              {Array.from({ length: 12 }, (_, i) => {
-                const m = `${year}-${String(i + 1).padStart(2, "0")}`;
+              {visibleMonths.map((m) => {
+                const i = Number(m.slice(5, 7)) - 1;
                 const active = habits.filter((h) => h.createdAt.slice(0, 7) <= m && count(h, m) > 0);
                 const hs = m === month ? habits.filter((h) => h.createdAt.slice(0, 7) <= m) : active;
                 const total = active.reduce((n, h) => n + count(h, m), 0);
@@ -651,18 +683,37 @@ export default function App() {
                   <TouchableOpacity
                     key={m}
                     onPress={() => setSelectedMonth(m)}
-                    style={[styles.monthCard, { backgroundColor: palette.card, borderColor: palette.border }, m === month && { borderColor: palette.golden, borderWidth: 2 }]}
+                    style={[
+                      styles.monthCard,
+                      {
+                        width: monthCardWidth,
+                        backgroundColor: palette.card,
+                        borderColor: palette.border,
+                      },
+                      m === month && { borderColor: palette.golden, borderWidth: 2 },
+                    ]}
                   >
                     <Image source={seasonImage(season.image)} style={styles.seasonImage} resizeMode="cover" />
                     <View style={styles.seasonTag}>
-                      <Text style={styles.seasonTagText}>{season.name}</Text>
-                      {m === month && <Text style={styles.seasonTagText}> · This month</Text>}
+                      <Text style={styles.seasonTagText} numberOfLines={1}>
+                        {season.name}{m === month ? " · Now" : ""}
+                      </Text>
                     </View>
                     <View style={styles.monthCardBody}>
-                      <Text style={[styles.monthName, { color: palette.text }]}>{monthName(m)}</Text>
-                      <Text style={[styles.monthMeta, { color: palette.textMuted }]}>{plural(total, "check-in")}</Text>
+                      <Text
+                        style={[styles.monthName, { color: palette.text }]}
+                        numberOfLines={1}
+                      >
+                        {monthName(m)}
+                      </Text>
                       <Text style={[styles.monthMeta, { color: palette.textMuted }]}>
-                        {plural(hs.length, "plant")} · {(total ? monthlyRate(active, m) : 0).toFixed(1)}% complete
+                        {total} check-ins
+                      </Text>
+                      <Text style={[styles.monthMeta, { color: palette.textMuted }]}>
+                        {hs.length} plants
+                      </Text>
+                      <Text style={[styles.monthRate, { color: palette.textMuted }]}>
+                        {(total ? monthlyRate(active, m) : 0).toFixed(1)}% complete
                       </Text>
                     </View>
                   </TouchableOpacity>
@@ -707,6 +758,7 @@ export default function App() {
               watering={watering}
               palette={palette}
               monthLabel={`${monthName(selectedMonth)} ${selectedMonth.slice(0, 4)}`}
+              width={screenWidth - 32}
             />
             <Text style={[styles.h2, { color: palette.text, marginTop: 18 }]}>This month’s habits</Text>
             <Text style={[styles.lede, { color: palette.textMuted }]}>
@@ -795,20 +847,31 @@ export default function App() {
         )}
       </ScrollView>
 
-      {/* Floating + Add button (shows its label on long-press, like the web).
-          Liquid Glass try: light rim, bright top edge, glossy sheen. */}
-      <TouchableOpacity
-        onPress={() => {
-          setEditing(null);
-          setModal(true);
-        }}
-        onLongPress={() => setToast("Add a habit")}
-        accessibilityLabel="Add a habit"
-        style={[styles.fab, { backgroundColor: palette.green, borderColor: palette.glassBorder, borderTopColor: palette.glassTop }]}
-      >
-        <View pointerEvents="none" style={[styles.fabSheen, { backgroundColor: palette.glassSheen }]} />
-        <Text style={styles.fabText}>+</Text>
-      </TouchableOpacity>
+      {/* A dedicated dock keeps Add reachable without covering habit cards. */}
+      <View style={styles.fabDock} pointerEvents="box-none">
+        <TouchableOpacity
+          onPress={() => {
+            setEditing(null);
+            setModal(true);
+          }}
+          onLongPress={() => setToast("Add a habit")}
+          accessibilityLabel="Add a habit"
+          style={[
+            styles.fab,
+            {
+              backgroundColor: palette.green,
+              borderColor: palette.glassBorder,
+              borderTopColor: palette.glassTop,
+            },
+          ]}
+        >
+          <View
+            pointerEvents="none"
+            style={[styles.fabSheen, { backgroundColor: palette.glassSheen }]}
+          />
+          <Text style={styles.fabText}>+</Text>
+        </TouchableOpacity>
+      </View>
 
       {toast ? (
         <View style={[styles.toast, { backgroundColor: palette.deepGreen }]}>
@@ -1029,18 +1092,10 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  // Header is absolute (top 44, ~48 tall, so its bottom edge is ~92).
-  // The scroll view starts below it, so scrolled content can never slide
-  // under the floating pill. Bottom padding clears the floating + button
-  // (top edge ~86 from the bottom) so the last card's "..." menu is never
-  // covered by it.
-  shell: { flex: 1, paddingTop: 104 },
+  shell: { flex: 1 },
   header: {
-    position: "absolute",
-    top: 44,
-    left: 10,
-    right: 10,
-    zIndex: 20,
+    marginHorizontal: 10,
+    marginBottom: 8,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -1080,7 +1135,7 @@ const styles = StyleSheet.create({
   avatarButton: { borderRadius: 999, width: 28, height: 28, alignItems: "center", justifyContent: "center" },
   avatarText: { fontSize: 16 },
   main: { flex: 1 },
-  mainContent: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 140 },
+  mainContent: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 24 },
   heading: { marginBottom: 16 },
   eyebrow: { fontSize: 11, fontWeight: "800", letterSpacing: 1.2, marginBottom: 6 },
   h1: { fontSize: 30, fontWeight: "800", lineHeight: 34 },
@@ -1164,14 +1219,18 @@ const styles = StyleSheet.create({
   summaryLabel: { fontSize: 12, fontWeight: "700" },
   summaryValue: { fontSize: 26, fontWeight: "800", marginTop: 4 },
   summaryUnit: { fontSize: 14, fontWeight: "600" },
-  monthGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  monthGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    columnGap: 10,
+    rowGap: 12,
+  },
   monthCard: {
-    width: "31.5%",
     borderWidth: 1,
-    borderRadius: 16,
+    borderRadius: 14,
     overflow: "hidden",
   },
-  seasonImage: { width: "100%", height: 64 },
+  seasonImage: { width: "100%", height: 82 },
   seasonTag: {
     position: "absolute",
     top: 6,
@@ -1179,16 +1238,17 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     backgroundColor: "rgba(20,40,24,0.55)",
     borderRadius: 999,
-    paddingHorizontal: 8,
+    paddingHorizontal: 6,
     paddingVertical: 3,
   },
-  seasonTagText: { color: "#FFFFFF", fontSize: 10, fontWeight: "700" },
-  monthCardBody: { padding: 10 },
-  monthName: { fontSize: 15, fontWeight: "800" },
+  seasonTagText: { color: "#FFFFFF", fontSize: 9, fontWeight: "700" },
+  monthCardBody: { paddingHorizontal: 10, paddingVertical: 10, minHeight: 96 },
+  monthName: { fontSize: 16, fontWeight: "800" },
   monthMeta: { fontSize: 11, marginTop: 2 },
-  yearControl: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12 },
+  monthRate: { fontSize: 11, marginTop: 1 },
+  yearControl: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 12 },
   yearButton: { borderWidth: 1, borderRadius: 999, width: 36, height: 36, alignItems: "center", justifyContent: "center" },
-  yearLabel: { fontSize: 18, fontWeight: "800" },
+  yearLabel: { fontSize: 14, fontWeight: "800", textAlign: "center", minWidth: 170 },
   backButton: { alignSelf: "flex-start", paddingVertical: 6, marginBottom: 4 },
   resetButton: {
     borderWidth: 1,
@@ -1198,13 +1258,17 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   syncNote: { fontSize: 13, textAlign: "center", marginTop: 14 },
+  fabDock: {
+    height: 68,
+    alignItems: "flex-end",
+    justifyContent: "center",
+    paddingHorizontal: 16,
+    paddingBottom: 6,
+  },
   fab: {
-    position: "absolute",
-    right: 18,
-    bottom: 26,
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     borderWidth: 1,
     overflow: "hidden",
     alignItems: "center",
@@ -1224,12 +1288,12 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
   },
-  fabText: { color: "#FFFFFF", fontSize: 34, fontWeight: "300", marginTop: -4 },
+  fabText: { color: "#FFFFFF", fontSize: 30, fontWeight: "300", marginTop: -3 },
   toast: {
     position: "absolute",
     left: 20,
     right: 20,
-    bottom: 100,
+    bottom: 76,
     borderRadius: 999,
     paddingHorizontal: 16,
     paddingVertical: 12,
