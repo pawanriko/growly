@@ -54,7 +54,6 @@ import {
   register,
 } from "./api";
 import { playWaterChime } from "./sound";
-import { maybeAskNotificationPermission } from "./notifications";
 import { Garden } from "./components/Garden";
 import { StageSprite } from "./components/Sprite";
 import { HabitDialog } from "./components/HabitDialog";
@@ -93,6 +92,9 @@ export default function App() {
   const [signedIn, setSignedIn] = useState(false);
   const waterTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const notified = useRef(new Set<string>());
+  // Hooks must run in the same order on loading, onboarding and home renders.
+  // Keep dimensions above all conditional startup returns.
+  const { width: screenWidth } = useWindowDimensions();
 
   const palette = palettes[profile.theme];
   const month = today.slice(0, 7);
@@ -150,16 +152,6 @@ export default function App() {
     const id = setTimeout(() => setToast(""), 4000);
     return () => clearTimeout(id);
   }, [toast]);
-
-  // ---- notification permission: ask once, on first arrival at home -------
-  // Fires right after onboarding finishes (or straight after loading for a
-  // returning user). maybeAskNotificationPermission is a no-op on later
-  // launches: the asked flag is stored and it never prompts again. Android
-  // below 13 and non-Android platforms skip it entirely.
-  useEffect(() => {
-    if (startup !== "home") return;
-    void maybeAskNotificationPermission();
-  }, [startup]);
 
   // ---- reminder check (every 15s, like the web app) --------------------------
   useEffect(() => {
@@ -402,7 +394,6 @@ export default function App() {
   // On narrow phones the full row overflows and the theme toggle is clipped
   // off the right edge, so the header sheds weight by width: short date,
   // then no date, then logo only — the icons are always fully visible.
-  const { width: screenWidth } = useWindowDimensions();
   const showWordmark = screenWidth >= 340;
   const showDate = screenWidth >= 380;
   const shortDate = parseDay(today).toLocaleDateString("en", {

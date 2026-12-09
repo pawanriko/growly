@@ -158,6 +158,18 @@ export function parseData(raw: unknown): Data {
   }
 }
 
+/** Parse the AsyncStorage payload without ever throwing during an app update.
+ * Older releases and interrupted writes can leave an invalid JSON string.
+ * Startup must still reach the UI instead of terminating on JSON.parse. */
+export function parseStoredData(raw: string | null): Data {
+  if (!raw) return seed();
+  try {
+    return parseData(JSON.parse(raw));
+  } catch {
+    return seed();
+  }
+}
+
 export function eligible(h: Habit, day: string): boolean {
   return h.createdAt.slice(0, 10) <= day;
 }

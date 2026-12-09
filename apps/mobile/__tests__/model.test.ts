@@ -15,6 +15,7 @@ import {
   stageOpacities,
   plantScale,
   weekDayCount,
+  parseStoredData,
 } from "../src/model.ts";
 import { addRoleTasks, roleTasks } from "../src/roleTasks.ts";
 
@@ -38,6 +39,19 @@ test("duplicates never double growth", () => {
   const h = seed().habits[0];
   h.completions.push("2026-12-01");
   assert.equal(count(h, "2026-12"), 1);
+});
+
+test("stored-data migration never crashes on an invalid older payload", () => {
+  const fallback = parseStoredData("{broken json");
+  assert.equal(fallback.theme, "light");
+  assert.equal(fallback.habits.length, 3);
+});
+
+test("stored-data migration preserves valid existing habits", () => {
+  const existing = seed();
+  existing.habits[0].name = "Keep my existing habit";
+  const migrated = parseStoredData(JSON.stringify(existing));
+  assert.equal(migrated.habits[0].name, "Keep my existing habit");
 });
 
 test("streak allows yesterday, gaps end it, and crosses year boundaries", () => {

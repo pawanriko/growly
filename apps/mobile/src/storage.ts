@@ -2,7 +2,7 @@
 // exactly, so the data shape stays identical across web and mobile.
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { KEY, parseData, seed, type Data } from "./model";
+import { KEY, parseStoredData, seed, type Data } from "./model";
 import type { ThemeChoice } from "./themes";
 
 export const SOUND_KEY = "growly-sound";
@@ -48,8 +48,9 @@ function isThemeChoice(v: string | null): v is ThemeChoice {
 }
 
 export async function loadStored(): Promise<{ data: Data; profile: Profile }> {
-  const [raw, name, avatar, theme, role, onboarded, applied, sound] =
-    await AsyncStorage.multiGet([
+  try {
+    const [raw, name, avatar, theme, role, onboarded, applied, sound] =
+      await AsyncStorage.multiGet([
       KEY,
       PROFILE_NAME_KEY,
       PROFILE_AVATAR_KEY,
@@ -58,27 +59,33 @@ export async function loadStored(): Promise<{ data: Data; profile: Profile }> {
       ONBOARDING_KEY,
       ROLE_TASK_SETS_KEY,
       SOUND_KEY,
-    ]);
-  const data = raw[1] ? parseData(JSON.parse(raw[1])) : seed();
-  let appliedRoles: string[] = [];
-  try {
-    const parsed = JSON.parse(applied[1] ?? "[]");
-    if (Array.isArray(parsed)) appliedRoles = parsed.filter((x) => typeof x === "string");
+      ]);
+    const data = parseStoredData(raw[1]);
+    let appliedRoles: string[] = [];
+    try {
+      const parsed = JSON.parse(applied[1] ?? "[]");
+      if (Array.isArray(parsed)) {
+        appliedRoles = parsed.filter((x) => typeof x === "string");
+      }
+    } catch {
+      appliedRoles = [];
+    }
+    return {
+      data,
+      profile: {
+        name: name[1] || defaultProfile.name,
+        avatar: avatar[1] || defaultProfile.avatar,
+        theme: isThemeChoice(theme[1]) ? theme[1] : data.theme,
+        role: role[1] || "",
+        onboardingCompleted: onboarded[1] === "true",
+        appliedRoles,
+        sound: sound[1] === "on",
+      },
+    };
   } catch {
-    appliedRoles = [];
+    // A storage read failure must not make an upgraded app unlaunchable.
+    return { data: seed(), profile: defaultProfile };
   }
-  return {
-    data,
-    profile: {
-      name: name[1] || defaultProfile.name,
-      avatar: avatar[1] || defaultProfile.avatar,
-      theme: isThemeChoice(theme[1]) ? theme[1] : data.theme,
-      role: role[1] || "",
-      onboardingCompleted: onboarded[1] === "true",
-      appliedRoles,
-      sound: sound[1] === "on",
-    },
-  };
 }
 
 export async function saveData(data: Data): Promise<void> {

@@ -7,6 +7,10 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Animated,
   Easing,
+  KeyboardAvoidingView,
+  Platform,
+  SafeAreaView,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -43,11 +47,13 @@ export function LoadingScreen({ palette }: { palette: Palette }) {
   const sproutScale = sprout.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] });
   const progressWidth = progress.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] });
   return (
-    <View style={[styles.loading, { backgroundColor: palette.bg }]}>
-      <Animated.View style={[styles.sunGlow, { opacity: glow, backgroundColor: palette.golden }]} />
-      <Animated.View style={{ transform: [{ scale: sproutScale }] }}>
-        <Text style={styles.loadingSprout}>🌱</Text>
-      </Animated.View>
+    <SafeAreaView style={[styles.loading, { backgroundColor: palette.bg }]}>
+      <View style={styles.loadingHero}>
+        <Animated.View style={[styles.sunGlow, { opacity: glow, backgroundColor: palette.golden }]} />
+        <Animated.View style={{ transform: [{ scale: sproutScale }] }}>
+          <Text style={styles.loadingSprout}>🌱</Text>
+        </Animated.View>
+      </View>
       <Animated.View style={{ opacity: fade, alignItems: "center" }}>
         <Text style={[styles.wordmark, { color: palette.text }]}>Growly</Text>
         <Text style={[styles.loadingCaption, { color: palette.textMuted }]}>
@@ -57,7 +63,7 @@ export function LoadingScreen({ palette }: { palette: Palette }) {
       <View style={[styles.progressTrack, { backgroundColor: palette.track }]}>
         <Animated.View style={[styles.progressFill, { width: progressWidth, backgroundColor: palette.golden }]} />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -103,8 +109,16 @@ export function Onboarding({
   const selectedAvatar = avatars.find((a) => a.id === avatar) ?? avatars[0];
 
   return (
-    <View style={[styles.onboarding, { backgroundColor: palette.bg }]}>
-      <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.border }]}>
+    <KeyboardAvoidingView
+      style={{ flex: 1, backgroundColor: palette.bg }}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+    >
+      <ScrollView
+        contentContainerStyle={styles.onboarding}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.border }]}>
         <View style={styles.topRow}>
           <Text style={[styles.brand, { color: palette.green }]}>🌱 Growly</Text>
           <Text style={{ color: palette.textMuted }}>{step + 1} / 6</Text>
@@ -257,8 +271,9 @@ export function Onboarding({
             </Text>
           </TouchableOpacity>
         </View>
-      </View>
-    </View>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -280,31 +295,37 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 14,
+    paddingHorizontal: 24,
+  },
+  loadingHero: {
+    width: 220,
+    height: 170,
+    alignItems: "center",
+    justifyContent: "center",
   },
   sunGlow: {
     position: "absolute",
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    top: "28%",
+    width: 180,
+    height: 180,
+    borderRadius: 90,
   },
   loadingSprout: { fontSize: 72 },
   wordmark: { fontSize: 40, fontWeight: "800", letterSpacing: 0.5 },
-  loadingCaption: { fontSize: 15, marginTop: 4 },
+  loadingCaption: { fontSize: 15, marginTop: 4, textAlign: "center" },
   progressTrack: {
     width: 200,
     height: 6,
     borderRadius: 3,
     overflow: "hidden",
-    marginTop: 8,
+    marginTop: 22,
   },
   progressFill: { height: "100%", borderRadius: 3 },
   onboarding: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: "center",
     justifyContent: "center",
-    padding: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 24,
   },
   card: {
     width: "100%",
