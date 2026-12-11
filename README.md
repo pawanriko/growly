@@ -1,17 +1,41 @@
-# Growly
+<h1 align="center">🌱 Growly</h1>
+
+<p align="center"><b>Your everyday garden</b> — build habits, keep your streak alive, and watch your garden grow.</p>
+
+<p align="center">
+  <a href="https://growly-seven-pi.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-3DD68C?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"></a>
+  <a href="https://pawanriko.github.io/growly/"><img src="https://img.shields.io/badge/Android%20APK-3DDD85?style=for-the-badge&logo=android&logoColor=white" alt="Android APK"></a>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License"></a>
+</p>
+
+<img src="screenshots/live-desktop.jpg" alt="Growly live app — garden view with habits, plants and streak" width="100%" />
 
 Complete editable export of published Growly version 11. React 19, TypeScript and Vite. No platform account, backend, API key or platform SDK is needed.
 
-## Live demo
+## Try it live / on Android
 
-**Live app:** https://growly-seven-pi.vercel.app
+<table>
+  <tr>
+    <td valign="top">
+
+**🌐 Live app:** https://growly-seven-pi.vercel.app
 
 Growly is deployed on Vercel from this repository's `main` branch.
 
-## Android APK
+**📱 Download page (with QR):** https://pawanriko.github.io/growly/
 
-**Download page (with QR):** https://pawanriko.github.io/growly/
-**Direct APK:** https://github.com/pawanriko/growly/releases/download/v1.1.2/Growly-1.1.2.apk
+**⬇️ Direct APK:** https://github.com/pawanriko/growly/releases/download/v1.1.2/Growly-1.1.2.apk
+
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/qr-android.png" alt="QR code to open the Growly Android download page" width="150" /><br/>
+      <sub><b>Scan to download<br/>for Android</b></sub>
+    </td>
+  </tr>
+</table>
 
 Release build from `apps/mobile/` — Expo SDK 58 / React Native 0.88, arm64-v8a + armeabi-v7a, minSdk 24 (Android 7.0+), signed with the debug keystore for sideloading. The download page lives in `docs/` and is published with GitHub Pages.
 
