@@ -78,6 +78,14 @@ Build note: `npx expo prebuild` writes `compileSdk 36`, but the Expo SDK 58 modu
   </picture>
 </p>
 
+<p align="center">
+  <img src=".github/images/workflow.svg" alt="Animated Growly workflow: add a habit, check in daily, streak grows, plant grows, monthly garden, stats and unlocks — packets travel along the flow" width="100%" />
+</p>
+
+<p align="center">
+  <img src=".github/images/demo.svg" alt="Animated phone demo cycling through seed, young plant, blooming plant and full garden stages with synced explanations" width="720" />
+</p>
+
 ## Run locally
 
 Use Node.js 22.18+ and npm.
