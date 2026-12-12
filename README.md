@@ -63,19 +63,12 @@ Build note: `npx expo prebuild` writes `compileSdk 36`, but the Expo SDK 58 modu
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    Web[Web app<br/>React PWA on Vercel]
-    Mobile[Android app<br/>Expo · AsyncStorage offline]
-    API[Django + DRF API<br/>optional sync]
-    DB[(Database)]
-    Pages[GitHub Pages<br/>APK download page]
-    Web -->|habits in localStorage<br/>offline-first| Web
-    Mobile -->|offline-first<br/>syncs if API URL set| API
-    Web -.->|same garden + growth math| API
-    API --> DB
-    Pages -.->|APK releases| Mobile
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/images/architecture-dark.svg" />
+    <img src=".github/images/architecture-light.svg" alt="Growly architecture: the web PWA, Android app and download page all share one garden core (growth math, habits, streaks, themes); data stays on-device offline and syncs only when the optional Django API URL is set" width="880" />
+  </picture>
+</p>
 
 ## Run locally
 
