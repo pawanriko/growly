@@ -23,7 +23,7 @@
       <circle r="21" fill="#FFD60A" stroke="#14532D" stroke-width="4"/>
       <text y="8" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="23" font-weight="900" fill="#14532D">1</text>
     </g></g>
-    <text x="96" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#14532D">ADD HABIT</text>
+    <text x="96" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#14532D">ADD HABIT</text>
     <text x="96" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#55805F">one small goal</text>
   </g>
   <g>
@@ -34,7 +34,7 @@
       <circle r="21" fill="#22C05A" stroke="#14532D" stroke-width="4"/>
       <text y="8" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="23" font-weight="900" fill="#14532D">2</text>
     </g></g>
-    <text x="292" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#14532D">CHECK IN</text>
+    <text x="292" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#14532D">CHECK IN</text>
     <text x="292" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#55805F">tick it daily</text>
   </g>
   <g>
@@ -45,7 +45,7 @@
       <circle r="21" fill="#F97316" stroke="#14532D" stroke-width="4"/>
       <text y="8" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="23" font-weight="900" fill="#14532D">3</text>
     </g></g>
-    <text x="488" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#14532D">STREAK</text>
+    <text x="488" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#14532D">STREAK</text>
     <text x="488" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#55805F">keep the chain</text>
   </g>
   <g>
@@ -56,7 +56,7 @@
       <circle r="21" fill="#FF4D8D" stroke="#14532D" stroke-width="4"/>
       <text y="8" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="23" font-weight="900" fill="#14532D">4</text>
     </g></g>
-    <text x="684" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#14532D">PLANT GROWS</text>
+    <text x="684" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#14532D">PLANT GROWS</text>
     <text x="684" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#55805F">progress = water</text>
   </g>
   <g>
@@ -67,7 +67,7 @@
       <circle r="21" fill="#8B5CF6" stroke="#14532D" stroke-width="4"/>
       <text y="8" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="23" font-weight="900" fill="#14532D">5</text>
     </g></g>
-    <text x="880" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#14532D">GARDEN</text>
+    <text x="880" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#14532D">GARDEN</text>
     <text x="880" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#55805F">12 gardens a year</text>
   </g>
   <g>
@@ -78,7 +78,7 @@
       <circle r="21" fill="#FFD60A" stroke="#14532D" stroke-width="4"/>
       <text y="8" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="23" font-weight="900" fill="#14532D">6</text>
     </g></g>
-    <text x="1076" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">UNLOCKS</text>
+    <text x="1076" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">UNLOCKS</text>
     <text x="1076" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#FFD60A">themes + plants</text>
   </g>
 </svg>
