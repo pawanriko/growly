@@ -58,7 +58,7 @@
   </g>
   <g>
     <animateTransform attributeName="transform" type="translate" values="0 0;-12 -16;0 0" dur="6s" begin="1s" repeatCount="indefinite"/>
-    <ellipse cx="640" cy="96" rx="14" ry="8" fill="#3DD68C" opacity="0.8" transform="rotate(20 640 96)"/>
+    <ellipse cx="732" cy="84" rx="14" ry="8" fill="#3DD68C" opacity="0.8" transform="rotate(20 732 84)"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="scale" values="1;1.35;1" dur="2.6s" begin="0.4s" repeatCount="indefinite"/>
