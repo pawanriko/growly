@@ -9,9 +9,29 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/pawanriko/growly/releases/latest"><img src="https://img.shields.io/github/v/release/pawanriko/growly?style=for-the-badge" alt="Latest release"></a>
+  <a href="https://github.com/pawanriko/growly/stargazers"><img src="https://img.shields.io/github/stars/pawanriko/growly?style=for-the-badge" alt="Stars"></a>
+  <a href="https://github.com/pawanriko/growly/forks"><img src="https://img.shields.io/github/forks/pawanriko/growly?style=for-the-badge" alt="Forks"></a>
+</p>
+
+<p align="center">
+  <a href="https://growly-seven-pi.vercel.app">Live demo</a> · <a href="https://pawanriko.github.io/growly/">Android download</a> · <a href="#run-locally">Run locally</a> · MIT
 </p>
 
 <img src="screenshots/live-desktop.jpg" alt="Growly live app — garden view with habits, plants and streak" width="100%" />
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>🌱 Living garden</b><br/><sub>Every habit is a plant — complete habits and watch 12 monthly gardens grow, month by month.</sub></td>
+    <td width="33%" valign="top"><b>🔥 Streaks & stats</b><br/><sub>Animated numbers, weekly graph and streaks that unlock new plants.</sub></td>
+    <td width="33%" valign="top"><b>🎨 Four themes</b><br/><sub>Daylight, Moonlight, Dawn and Mist — each garden re-skins to match the mood.</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>📴 Works offline</b><br/><sub>Installable PWA with a cached shell; habit data stays in localStorage. No account needed.</sub></td>
+    <td valign="top"><b>📱 Android app</b><br/><sub>Expo / React Native build with the same garden, growth math and themes — offline-first, syncs when an API URL is set.</sub></td>
+    <td valign="top"><b>🧩 Full-stack API</b><br/><sub>Optional Django + DRF backend (auth, profile, habits, completions, streaks) deployable on Render.</sub></td>
+  </tr>
+</table>
 
 Complete editable export of published Growly version 11. React 19, TypeScript and Vite. No platform account, backend, API key or platform SDK is needed.
 
@@ -41,6 +61,22 @@ Release build from `apps/mobile/` — Expo SDK 58 / React Native 0.88, arm64-v8a
 
 Build note: `npx expo prebuild` writes `compileSdk 36`, but the Expo SDK 58 modules require **`compileSdk 37`** — set it in `android/build.gradle` (and use build-tools 37.0.0) before running `./gradlew assembleRelease`.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+    Web[Web app<br/>React PWA on Vercel]
+    Mobile[Android app<br/>Expo · AsyncStorage offline]
+    API[Django + DRF API<br/>optional sync]
+    DB[(Database)]
+    Pages[GitHub Pages<br/>APK download page]
+    Web -->|habits in localStorage<br/>offline-first| Web
+    Mobile -->|offline-first<br/>syncs if API URL set| API
+    Web -.->|same garden + growth math| API
+    API --> DB
+    Pages -.->|APK releases| Mobile
+```
+
 ## Run locally
 
 Use Node.js 22.18+ and npm.
@@ -63,6 +99,9 @@ Deploy the generated `dist/` folder to any static HTTPS host at the domain root.
 
 - `backend/` — Django + DRF API (auth, profile, habits, completions, streaks/stats). See `backend/README.md` and `backend/API.md`. Deploy with the `render.yaml` at the repo root (Render Blueprint, free tier).
 - `apps/mobile/` — React Native (Expo SDK 58) Android app with the same garden, growth math, onboarding, role tasks and themes as the web app. Works fully offline (AsyncStorage) and syncs to the Django API when `EXPO_PUBLIC_API_URL` is set. See `apps/mobile/README.md` for the APK build (`npx expo prebuild` + Gradle).
+
+<details>
+<summary><strong>Project map & data behavior (reference)</strong></summary>
 
 ## Project map
 
@@ -88,6 +127,8 @@ Storage keys: `growly` contains habits and the legacy theme. `growly-sound` stor
 
 Four themes: light/Daylight, dark/Moonlight, dawn/Dawn, mist/Mist. Typography uses the original Google Fonts stylesheet (DM Sans and Fraunces); these remain an external font dependency. All garden, plant, season and icon assets are included locally.
 
+</details>
+
 ## PWA
 
 Serve over HTTPS (localhost also works). Production registers `/sw.js`. The shell is cached after the first successful visit. Updates wait for existing tabs to close, keeping each open session consistent; activation removes only older Growly shell caches. Habit data remains in localStorage. Development mode does not register the worker.
@@ -101,3 +142,7 @@ node --test scripts/pwa.test.mjs
 ```
 
 The export separates garden, shared rendering, statistics and habit dialogs without changing JSX or logic. See FILES.txt for the complete package inventory. This is the source for the current published version, not a redesigned app. Browser access failures on the live platform prevent a fresh full visual comparison during this export; prior desktop/phone screenshot checks are described in the conversation. Do not interpret a successful build as a new browser verification.
+
+<p align="center">
+  <a href="https://growly-seven-pi.vercel.app">Live app</a> · <a href="https://github.com/pawanriko/growly/releases">Releases</a> · <a href="LICENSE">MIT License</a>
+</p>
