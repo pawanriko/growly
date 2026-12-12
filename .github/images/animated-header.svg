@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Growly animated banner">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAFBF0"/>
+      <stop offset="1" stop-color="#CFF3DC"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="url(#sky)"/>
+
+  <!-- pulsing sun -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-8 1036 66;8 1036 66;-8 1036 66" dur="7s" repeatCount="indefinite"/>
+    <g stroke="#E3A008" stroke-width="7" stroke-linecap="round">
+      <path d="M1036 14 V30 M1036 102 V118 M984 66 H1000 M1072 66 H1088 M999 29 L1010 40 M1073 29 L1062 40 M999 103 L1010 92 M1073 103 L1062 92"/>
+    </g>
+  </g>
+  <circle cx="1036" cy="66" r="34" fill="#FFD60A" stroke="#141414" stroke-width="6">
+    <animate attributeName="r" values="32;38;32" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1024" cy="60" r="4" fill="#141414"/>
+  <circle cx="1048" cy="60" r="4" fill="#141414"/>
+  <path d="M1024 76 Q1036 84 1048 76" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- drifting clouds -->
+  <g opacity="0.9">
+    <animateTransform attributeName="transform" type="translate" values="0 0;26 0;0 0" dur="11s" repeatCount="indefinite"/>
+    <ellipse cx="250" cy="58" rx="62" ry="22" fill="#FFFFFF"/>
+    <ellipse cx="292" cy="46" rx="42" ry="18" fill="#FFFFFF"/>
+  </g>
+  <g opacity="0.75">
+    <animateTransform attributeName="transform" type="translate" values="0 0;-20 0;0 0" dur="13s" begin="1.5s" repeatCount="indefinite"/>
+    <ellipse cx="760" cy="44" rx="52" ry="18" fill="#FFFFFF"/>
+    <ellipse cx="796" cy="34" rx="34" ry="15" fill="#FFFFFF"/>
+  </g>
+
+  <!-- hills -->
+  <ellipse cx="180" cy="352" rx="420" ry="130" fill="#3DD68C" opacity="0.45"/>
+  <ellipse cx="1020" cy="366" rx="460" ry="140" fill="#22C05A" opacity="0.55"/>
+  <rect x="0" y="292" width="1200" height="28" fill="#178A46"/>
+
+  <!-- swaying sprout -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="3s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-5 172 252;6 172 252;-5 172 252" dur="3.4s" repeatCount="indefinite"/>
+      <path d="M172 252 C172 220 172 196 172 172" fill="none" stroke="#178A46" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="140" cy="166" rx="36" ry="18" fill="#22C05A" stroke="#0B4D24" stroke-width="5" transform="rotate(-28 140 166)"/>
+      <ellipse cx="206" cy="158" rx="36" ry="18" fill="#3DD68C" stroke="#0B4D24" stroke-width="5" transform="rotate(24 206 158)"/>
+      <ellipse cx="172" cy="140" rx="17" ry="24" fill="#7DEBA9" stroke="#0B4D24" stroke-width="5"/>
+    </g>
+  </g>
+  <ellipse cx="172" cy="254" rx="52" ry="13" fill="#8A5A2B" stroke="#141414" stroke-width="4"/>
+
+  <!-- floating leaves -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;14 -22;0 0" dur="5s" repeatCount="indefinite"/>
+    <ellipse cx="880" cy="150" rx="17" ry="9" fill="#22C05A" opacity="0.8" transform="rotate(-24 880 150)"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;-12 -16;0 0" dur="6s" begin="1s" repeatCount="indefinite"/>
+    <ellipse cx="640" cy="96" rx="14" ry="8" fill="#3DD68C" opacity="0.8" transform="rotate(20 640 96)"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="scale" values="1;1.35;1" dur="2.6s" begin="0.4s" repeatCount="indefinite"/>
+    <circle cx="930" cy="196" r="9" fill="#FF4D8D" stroke="#141414" stroke-width="3"/>
+  </g>
+
+  <text x="318" y="160" font-family="Arial Black, Arial, sans-serif" font-size="96" font-weight="900" fill="#14532D">Growly</text>
+  <text x="324" y="214" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#178A46">your everyday garden</text>
+</svg>
