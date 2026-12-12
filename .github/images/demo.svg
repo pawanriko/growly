@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" role="img" aria-label="Animated Growly phone demo cycling seed, plant, bloom and full garden stages">
+  <rect width="900" height="540" fill="#EAFBF0"/>
+  <circle cx="120" cy="90" r="80" fill="#3DD68C" opacity="0.18">
+    <animate attributeName="cy" values="90;120;90" dur="9s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="830" cy="470" r="100" fill="#FFD60A" opacity="0.25">
+    <animate attributeName="cx" values="830;790;830" dur="8s" repeatCount="indefinite"/>
+  </circle>
+
+  <defs>
+    <clipPath id="phoneClip"><rect x="452" y="42" width="276" height="456" rx="30"/></clipPath>
+  </defs>
+
+  <g font-family="Arial, sans-serif">
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.25;0.31;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+      <text x="36" y="190" font-size="40" font-weight="900" fill="#14532D">1 · Seed planted</text>
+      <text x="36" y="236" font-size="22" font-weight="700" fill="#178A46">Add a habit, start tiny</text>
+      <text x="36" y="270" font-size="20" fill="#3F5A48">One small goal a day is enough</text>
+      <text x="36" y="300" font-size="20" fill="#3F5A48">to sprout something new.</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.25;0.31;1" dur="12s" begin="3s" repeatCount="indefinite"/>
+      <text x="36" y="190" font-size="40" font-weight="900" fill="#14532D">2 · Watering daily</text>
+      <text x="36" y="236" font-size="22" font-weight="700" fill="#178A46">Every check-in feeds growth</text>
+      <text x="36" y="270" font-size="20" fill="#3F5A48">Streaks keep the plant alive</text>
+      <text x="36" y="300" font-size="20" fill="#3F5A48">and unlock new leaves.</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.25;0.31;1" dur="12s" begin="6s" repeatCount="indefinite"/>
+      <text x="36" y="190" font-size="40" font-weight="900" fill="#14532D">3 · Blooming</text>
+      <text x="36" y="236" font-size="22" font-weight="700" fill="#178A46">Consistency turns visible</text>
+      <text x="36" y="270" font-size="20" fill="#3F5A48">Flowers mark the weeks</text>
+      <text x="36" y="300" font-size="20" fill="#3F5A48">you showed up for yourself.</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.25;0.31;1" dur="12s" begin="9s" repeatCount="indefinite"/>
+      <text x="36" y="190" font-size="40" font-weight="900" fill="#14532D">4 · Full garden</text>
+      <text x="36" y="236" font-size="22" font-weight="700" fill="#178A46">A month of habits, in bloom</text>
+      <text x="36" y="270" font-size="20" fill="#3F5A48">Twelve gardens grow, month</text>
+      <text x="36" y="300" font-size="20" fill="#3F5A48">by month, all year long.</text>
+    </g>
+  </g>
+
+  <rect x="440" y="30" width="300" height="480" rx="38" fill="#FFFFFF" stroke="#14532D" stroke-width="7"/>
+  <rect x="545" y="30" width="90" height="22" rx="10" fill="#14532D"/>
+  <g clip-path="url(#phoneClip)">
+    <rect x="452" y="42" width="276" height="456" fill="#EAFBF0"/>
+    <text x="590" y="102" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="23" font-weight="900" fill="#14532D">Your Garden</text>
+
+    <!-- streak flame badge (always visible, pulsing) -->
+    <g transform="translate(692,96)">
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1;1.22;1" dur="1.8s" repeatCount="indefinite"/>
+        <circle r="20" fill="#F97316" stroke="#14532D" stroke-width="4"/>
+        <path d="M0 -11 C6 -4 8 2 5 8 C3 12 -3 12 -5 8 C-8 2 -5 -4 0 -11Z" fill="#FFD60A"/>
+      </g>
+    </g>
+    <text x="692" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#C2510B">7 day streak</text>
+
+    <!-- ground (always visible) -->
+    <ellipse cx="500" cy="470" rx="170" ry="52" fill="#3DD68C" opacity="0.5"/>
+    <ellipse cx="700" cy="482" rx="180" ry="56" fill="#22C05A" opacity="0.6"/>
+    <rect x="452" y="428" width="276" height="70" fill="#8A5A2B"/>
+    <rect x="452" y="428" width="276" height="12" fill="#22C05A"/>
+
+    <!-- stage 1: sprout -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.25;0.31;1" dur="12s" begin="0s" repeatCount="indefinite"/>
+      <g transform="translate(590,432)">
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="0.9;1.1;0.9" dur="2.6s" repeatCount="indefinite"/>
+          <path d="M0 0 C0 -26 0 -44 0 -62" fill="none" stroke="#178A46" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="-22" cy="-66" rx="24" ry="12" fill="#22C05A" stroke="#14532D" stroke-width="4" transform="rotate(-28 -22 -66)"/>
+          <ellipse cx="22" cy="-70" rx="24" ry="12" fill="#3DD68C" stroke="#14532D" stroke-width="4" transform="rotate(24 22 -70)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- stage 2: young plant -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.25;0.31;1" dur="12s" begin="3s" repeatCount="indefinite"/>
+      <g transform="translate(590,432)">
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="0.95;1.08;0.95" dur="2.8s" repeatCount="indefinite"/>
+          <path d="M0 0 C0 -50 0 -90 0 -120" fill="none" stroke="#178A46" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="-44" cy="-84" rx="38" ry="19" fill="#22C05A" stroke="#14532D" stroke-width="4" transform="rotate(-30 -44 -84)"/>
+          <ellipse cx="44" cy="-96" rx="38" ry="19" fill="#3DD68C" stroke="#14532D" stroke-width="4" transform="rotate(26 44 -96)"/>
+          <ellipse cx="-30" cy="-124" rx="32" ry="16" fill="#7DEBA9" stroke="#14532D" stroke-width="4" transform="rotate(-18 -30 -124)"/>
+          <ellipse cx="28" cy="-138" rx="30" ry="15" fill="#22C05A" stroke="#14532D" stroke-width="4" transform="rotate(18 28 -138)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- stage 3: blooming -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.25;0.31;1" dur="12s" begin="6s" repeatCount="indefinite"/>
+      <g transform="translate(590,432)">
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="0.97;1.05;0.97" dur="3s" repeatCount="indefinite"/>
+          <path d="M0 0 C0 -60 0 -110 0 -150" fill="none" stroke="#178A46" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="-48" cy="-96" rx="40" ry="20" fill="#22C05A" stroke="#14532D" stroke-width="4" transform="rotate(-30 -48 -96)"/>
+          <ellipse cx="48" cy="-112" rx="40" ry="20" fill="#3DD68C" stroke="#14532D" stroke-width="4" transform="rotate(26 48 -112)"/>
+          <g>
+            <circle cx="-52" cy="-140" r="11" fill="#FF4D8D" stroke="#14532D" stroke-width="3"/>
+            <circle cx="-38" cy="-152" r="11" fill="#FF4D8D" stroke="#14532D" stroke-width="3"/>
+            <circle cx="-52" cy="-162" r="11" fill="#FF4D8D" stroke="#14532D" stroke-width="3"/>
+            <circle cx="-66" cy="-152" r="11" fill="#FF4D8D" stroke="#14532D" stroke-width="3"/>
+            <circle cx="-52" cy="-152" r="8" fill="#FFD60A" stroke="#14532D" stroke-width="3"/>
+          </g>
+          <g>
+            <circle cx="40" cy="-158" r="10" fill="#F97316" stroke="#14532D" stroke-width="3"/>
+            <circle cx="55" cy="-169" r="10" fill="#F97316" stroke="#14532D" stroke-width="3"/>
+            <circle cx="40" cy="-178" r="10" fill="#F97316" stroke="#14532D" stroke-width="3"/>
+            <circle cx="25" cy="-169" r="10" fill="#F97316" stroke="#14532D" stroke-width="3"/>
+            <circle cx="40" cy="-169" r="7" fill="#FFFFFF" stroke="#14532D" stroke-width="3"/>
+          </g>
+          <circle cx="0" cy="-168" r="10" fill="#8B5CF6" stroke="#14532D" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- stage 4: full garden -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.25;0.31;1" dur="12s" begin="9s" repeatCount="indefinite"/>
+      <g transform="translate(590,432)">
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="0.98;1.04;0.98" dur="3.2s" repeatCount="indefinite"/>
+          <path d="M0 0 C0 -70 0 -130 0 -175" fill="none" stroke="#178A46" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="-66" cy="-96" r="46" fill="#22C05A" stroke="#14532D" stroke-width="4"/>
+          <circle cx="66" cy="-104" r="48" fill="#3DD68C" stroke="#14532D" stroke-width="4"/>
+          <circle cx="0" cy="-128" r="54" fill="#22C05A" stroke="#14532D" stroke-width="4"/>
+          <circle cx="-40" cy="-150" r="13" fill="#FF4D8D" stroke="#14532D" stroke-width="3"/>
+          <circle cx="36" cy="-162" r="13" fill="#F97316" stroke="#14532D" stroke-width="3"/>
+          <circle cx="2" cy="-196" r="14" fill="#FF4D8D" stroke="#14532D" stroke-width="3"/>
+          <circle cx="-72" cy="-124" r="10" fill="#FFD60A" stroke="#14532D" stroke-width="3"/>
+          <circle cx="74" cy="-132" r="10" fill="#EF4444" stroke="#14532D" stroke-width="3"/>
+          <circle cx="-18" cy="-108" r="9" fill="#EF4444" stroke="#14532D" stroke-width="3"/>
+          <circle cx="30" cy="-96" r="9" fill="#FFD60A" stroke="#14532D" stroke-width="3"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- habit check row (always visible) -->
+    <circle cx="536" cy="470" r="15" fill="#22C05A" stroke="#14532D" stroke-width="4"/>
+    <path d="M529 470 l5 5 l9 -10" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="590" cy="470" r="15" fill="#22C05A" stroke="#14532D" stroke-width="4"/>
+    <path d="M583 470 l5 5 l9 -10" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="644" cy="470" r="15" fill="#FFFFFF" stroke="#14532D" stroke-width="4"/>
+  </g>
+</svg>
