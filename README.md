@@ -18,6 +18,14 @@
   <a href="https://growly-seven-pi.vercel.app">Live demo</a> · <a href="https://pawanriko.github.io/growly/">Android download</a> · <a href="#run-locally">Run locally</a> · MIT
 </p>
 
+<p align="center">
+  <img src=".github/images/animated-header.svg" alt="Growly animated banner — pulsing sun, swaying sprout and drifting clouds over green hills" width="100%" />
+</p>
+
+<p align="center">
+  <img src=".github/images/typing.svg" alt="Rotating taglines: build habits keep your streak alive — watch your garden grow month by month — small steps daily blooms monthly" width="620" />
+</p>
+
 <img src="screenshots/live-desktop.jpg" alt="Growly live app — garden view with habits, plants and streak" width="100%" />
 
 <table>
