@@ -1,4 +1,6 @@
 from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
 from .constants import AVATARS, PLANT_IDS, ROLES, THEMES
@@ -17,6 +19,15 @@ class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["username", "email", "password"]
+
+    def validate_password(self, value):
+        # Enforce AUTH_PASSWORD_VALIDATORS (common/numeric/similarity),
+        # not just the serializer min_length.
+        try:
+            validate_password(value)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError(list(exc.messages))
+        return value
 
     def create(self, validated_data):
         user = User.objects.create_user(

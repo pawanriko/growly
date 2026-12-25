@@ -15,6 +15,17 @@ SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY", "dev-only-insecure-key-change-in-production"
 )
 DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
+# Fail closed on Render: if the platform is serving this process, debug
+# is off even if DJANGO_DEBUG was dropped from the environment, and the
+# public dev fallback key must never protect a production deployment.
+if os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
+    DEBUG = False
+if not DEBUG and SECRET_KEY == "dev-only-insecure-key-change-in-production":
+    from django.core.exceptions import ImproperlyConfigured
+
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is False."
+    )
 
 ALLOWED_HOSTS = [
     h.strip()
@@ -91,8 +102,11 @@ def _database_config():
 DATABASES = {"default": _database_config()}
 
 AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
      "OPTIONS": {"min_length": 8}},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
 LANGUAGE_CODE = "en-us"
@@ -111,7 +125,41 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+    # Rate limiting: generous for the app, useless for credential
+    # stuffing. Auth endpoints use the stricter scopes below.
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "120/min",
+        "user": "600/min",
+        "login": "10/min",
+        "register": "5/min",
+    },
 }
 
-# The mobile app has no fixed origin; allow cross-origin API calls.
-CORS_ALLOW_ALL_ORIGINS = True
+# CORS allowlist (was wildcard). Native mobile calls send no Origin and
+# are unaffected; the web PWA origin is allowed by default and extra
+# origins can be added via CORS_ALLOWED_ORIGINS (comma-separated).
+CORS_ALLOWED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get(
+        "CORS_ALLOWED_ORIGINS",
+        "https://growly-seven-pi.vercel.app,"
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if o.strip()
+]
+
+# Transport/cookie hardening in production (Render terminates TLS and
+# forwards the original scheme). Token auth is header-based, so these
+# mainly protect the Django admin session/CSRF cookies.
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+

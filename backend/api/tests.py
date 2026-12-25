@@ -230,3 +230,46 @@ class StatsMonthsTests(TestCase):
         self.assertEqual(jan["completions"], 0)
         self.assertEqual(jan["total_possible"], 0)  # habit did not exist in Jan
         self.assertEqual(self.client.get("/api/months/?year=abc").status_code, 400)
+
+
+class SecurityTests(TestCase):
+    """Rate limiting + password validators (security checklist 2026-12-25)."""
+
+    def setUp(self):
+        from django.core.cache import cache
+
+        cache.clear()
+        self.client = APIClient()
+
+    def test_login_throttled_after_10_attempts_per_minute(self):
+        make_user()
+        for _ in range(10):
+            resp = self.client.post(
+                "/api/auth/login/",
+                {"username": "pawan", "password": "wrong-pass"},
+                format="json",
+            )
+            self.assertEqual(resp.status_code, 400)
+        resp = self.client.post(
+            "/api/auth/login/",
+            {"username": "pawan", "password": "wrong-pass"},
+            format="json",
+        )
+        self.assertEqual(resp.status_code, 429)
+
+    def test_register_rejects_common_password(self):
+        resp = self.client.post(
+            "/api/auth/register/",
+            {"username": "riko", "email": "riko@example.com",
+             "password": "password123"},
+            format="json",
+        )
+        self.assertEqual(resp.status_code, 400)
+
+    def test_cors_is_allowlist_not_wildcard(self):
+        from django.conf import settings
+
+        self.assertFalse(getattr(settings, "CORS_ALLOW_ALL_ORIGINS", False))
+        self.assertIn(
+            "https://growly-seven-pi.vercel.app", settings.CORS_ALLOWED_ORIGINS
+        )

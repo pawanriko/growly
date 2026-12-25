@@ -1,11 +1,13 @@
 import calendar
 from datetime import date, timedelta
 
+from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from rest_framework import generics, status, viewsets
 from rest_framework.authtoken.models import Token
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes, throttle_scope
 from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.response import Response
 
 from .constants import PLANT_IDS, PLANT_TYPES, ROLE_TASKS, ROLES, season_for
@@ -43,6 +45,8 @@ def meta(request):
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([ScopedRateThrottle])
+@throttle_scope("register")
 def register(request):
     serializer = RegisterSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
@@ -56,17 +60,16 @@ def register(request):
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([ScopedRateThrottle])
+@throttle_scope("login")
 def login(request):
     username = request.data.get("username", "")
     password = request.data.get("password", "")
-    try:
-        user = User.objects.get(username=username)
-    except User.DoesNotExist:
-        return Response(
-            {"detail": "Invalid username or password."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-    if not user.check_password(password):
+    # authenticate() runs a dummy hash for unknown usernames, so the
+    # response time does not reveal whether the account exists, and it
+    # refuses inactive accounts.
+    user = authenticate(request, username=username, password=password)
+    if user is None:
         return Response(
             {"detail": "Invalid username or password."},
             status=status.HTTP_400_BAD_REQUEST,
@@ -230,3 +233,4 @@ def months(request):
             }
         )
     return Response({"year": year, "months": out})
+
