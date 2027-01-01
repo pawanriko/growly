@@ -1,11 +1,11 @@
 # Growly Backend API
 
-Django 5.1 + Django REST Framework API for the Growly habit-tracker app
+Django 5.2 + Django REST Framework API for the Growly habit-tracker app
 (React Native / Expo Android app + web app). Token auth, per-user habits,
 completions, profiles, streaks and stats.
 
 Growth/streak math is ported 1:1 from the web app
-(`~/workspace/projects/growly/src/model.ts`):
+(`src/model.ts`):
 
 - `growth = min(100, unique completions in month / days in month * 100)`
 - Day 0 (no completions) = seed only, growth 0.
@@ -42,7 +42,7 @@ No `.env` file is used and no secrets are committed.
 .venv/bin/python manage.py check
 ```
 
-18 tests, all passing: auth, profile validation, habit CRUD, toggle
+21 tests, all passing: auth, profile validation, habit CRUD, toggle
 idempotency, streak/best-streak/growth math, stats, months, per-user
 isolation, unauthenticated rejection.
 
@@ -68,7 +68,7 @@ api/
   serializers.py  validation (plant/avatar/theme/role lists)
   views.py        auth, profile, habits, toggle, stats, months, meta
   urls.py
-  tests.py        18 tests
+  tests.py        21 tests
   migrations/     0001_initial.py
 ```
 
